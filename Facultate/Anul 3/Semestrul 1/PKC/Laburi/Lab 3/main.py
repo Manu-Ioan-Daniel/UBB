@@ -1,4 +1,4 @@
-from secrets import randbelow
+import random
 
 
 def miller_rabin(n):
@@ -16,7 +16,7 @@ def miller_rabin(n):
         t //= 2
 
     for _ in range(40):
-        b = randbelow(n - 3) + 2
+        b = random.randrange(0,n-3) + 2
         x = pow(b, t, n)
         if x == 1 or x == n - 1:
             continue
@@ -33,13 +33,13 @@ def main():
     try:
         n = int(input("n = "))
     except ValueError:
-        print("Introdu un numar intreg.")
+        print("scrie bine domne")
         return
 
     if miller_rabin(n):
-        print("Numarul este probabil prim.")
+        print("probabil e prim")
     else:
-        print("Numarul nu este prim.")
+        print("nu e prim :(")
 
 
 if __name__ == "__main__":

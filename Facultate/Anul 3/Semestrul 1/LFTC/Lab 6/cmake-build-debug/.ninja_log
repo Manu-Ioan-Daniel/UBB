@@ -1,0 +1,9 @@
+# ninja log v6
+13	99	8168680368916521	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 6/lex.yy.cpp	75d166d97710e719
+100	739	8168680369018198	CMakeFiles/Lab_6.dir/lex.yy.cpp.obj	74385a223f969473
+65	1067	8168665830768603	CMakeFiles/Lab_6.dir/main.cpp.obj	fabd888ee896d12
+5	449	8168684959777288	build.ninja	a38f24981f5e8c70
+740	1399	8168680375423409	Lab_6.exe	e1b22f8598cdfe35
+7	72	8168684998200664	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 6/lex.yy.cpp	75d166d97710e719
+73	1220	8168684998291171	CMakeFiles/Lab_6.dir/lex.yy.cpp.obj	74385a223f969473
+1221	1967	8168685009772405	Lab_6.exe	2008db7d7077e8ac

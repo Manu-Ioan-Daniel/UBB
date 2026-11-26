@@ -48,7 +48,7 @@ class Session : IDisposable
         if (size == 0)
         {
             if (!headersRead || (contentLength.HasValue && body.Length != contentLength.Value))
-                throw new IOException("Raspuns HTTP incomplet.");
+                throw new IOException("bro");
             return true;
         }
 
@@ -67,10 +67,6 @@ class Session : IDisposable
         if (readingStatus)
         {
             readingStatus = false;
-            string[] parts = line.Split(' ', 3);
-            if (parts.Length < 2 || !parts[0].StartsWith("HTTP/", StringComparison.Ordinal) ||
-                !int.TryParse(parts[1], out int status) || status < 200 || status >= 300)
-                throw new IOException($"Raspuns HTTP: {line}");
             return;
         }
 
@@ -81,25 +77,13 @@ class Session : IDisposable
         }
 
         int colon = line.IndexOf(':');
-        if (colon < 0)
-            throw new IOException($"Antet HTTP invalid: {line}");
-
         string name = line.Substring(0, colon);
         if (name.Equals("Content-Length", StringComparison.OrdinalIgnoreCase))
         {
-            if (!long.TryParse(line.Substring(colon + 1).Trim(), NumberStyles.None,
-                CultureInfo.InvariantCulture, out long length) ||
-                (contentLength.HasValue && contentLength.Value != length))
-                throw new IOException("Content-Length invalid.");
-            contentLength = length;
-        }
-        else if (name.Equals("Transfer-Encoding", StringComparison.OrdinalIgnoreCase))
-        {
-            throw new IOException("Transfer-Encoding nu este suportat.");
+            contentLength = long.Parse(line.Substring(colon + 1).Trim());
         }
     }
 
-    // Metoda 1: operatiile si parserul sunt apelate direct din callback-uri.
     public Task RunCallbacks()
     {
         RunCallback(() => conn.BeginConnect(url.IdnHost, url.Port, OnConnected, null));
@@ -129,7 +113,7 @@ class Session : IDisposable
                 BeginSend();
             else
                 BeginReceive();
-        }, ar.CompletedSynchronously);
+        });
     }
 
     private void BeginReceive()
@@ -145,28 +129,14 @@ class Session : IDisposable
                 finished.SetResult(true);
             else
                 BeginReceive();
-        }, ar.CompletedSynchronously);
+        });
     }
 
-    private void RunCallback(Action action, bool completedSynchronously = false)
+    private void RunCallback(Action action)
     {
-        if (completedSynchronously)
-        {
-            ThreadPool.QueueUserWorkItem(_ => RunCallback(action));
-            return;
-        }
-
-        try
-        {
-            action();
-        }
-        catch (Exception ex)
-        {
-            finished.SetException(ex);
-        }
+        action();
     }
 
-    // Metoda 2: fiecare operatie porneste din continuarea celei precedente.
     public Task RunContinuations()
     {
         return Connect().ContinueWith(task =>
@@ -195,7 +165,6 @@ class Session : IDisposable
         }).Unwrap();
     }
 
-    // Metoda 3: aceleasi operatii pe task-uri, cu async/await.
     public async Task RunAsync()
     {
         await Connect();
@@ -210,7 +179,7 @@ class Session : IDisposable
     private void AddSent(int count)
     {
         if (count == 0)
-            throw new IOException("Conexiunea s-a inchis in timpul trimiterii.");
+            throw new IOException("rip conexiune");
         sent += count;
     }
 
@@ -242,24 +211,7 @@ class Session : IDisposable
     private static Task<T> SocketTask<T>(Action<AsyncCallback> begin, Func<IAsyncResult, T> end)
     {
         var promise = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
-        try
-        {
-            begin(ar =>
-            {
-                try
-                {
-                    promise.SetResult(end(ar));
-                }
-                catch (Exception ex)
-                {
-                    promise.SetException(ex);
-                }
-            });
-        }
-        catch (Exception ex)
-        {
-            promise.SetException(ex);
-        }
+        begin(ar => promise.SetResult(end(ar)));
         return promise.Task;
     }
 
@@ -281,16 +233,11 @@ class Program
 {
     static int Main(string[] args)
     {
-        if (args.Length < 2 || !int.TryParse(args[0], out int method) || method < 1 || method > 3)
-        {
-            Console.WriteLine("Utilizare: dotnet run -- <1|2|3> <url-http> [url-http ...]");
-            return 1;
-        }
-
+        
         Directory.CreateDirectory("downloads");
         var downloads = new List<Task<bool>>();
         for (int i = 1; i < args.Length; i++)
-            downloads.Add(Download(method, args[i], i));
+            downloads.Add(Download(3, args[i], i));
 
         Task<bool[]> all = Task.WhenAll(downloads);
         all.Wait();
@@ -299,31 +246,21 @@ class Program
 
     private static async Task<bool> Download(int method, string address, int index)
     {
-        try
+        Uri url = new Uri(address);
+        using var session = new Session(url);
+        switch (method)
         {
-            if (!Uri.TryCreate(address, UriKind.Absolute, out Uri? url) || url.Scheme != Uri.UriSchemeHttp)
-                throw new ArgumentException("Foloseste un URL cu http://.");
-
-            using var session = new Session(url);
-            switch (method)
-            {
-                case 1: await session.RunCallbacks(); break;
-                case 2: await session.RunContinuations(); break;
-                case 3: await session.RunAsync(); break;
-            }
-
-            string name = Path.GetFileName(url.AbsolutePath);
-            if (name.Length == 0)
-                name = "index.html";
-            string output = Path.Combine("downloads", $"{index}_{name}");
-            long bytes = session.Save(output);
-            Console.WriteLine($"{url} -> {output} ({bytes} bytes)");
-            return true;
+            case 1: await session.RunCallbacks(); break;
+            case 2: await session.RunContinuations(); break;
+            case 3: await session.RunAsync(); break;
         }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"{address}: {ex.Message}");
-            return false;
-        }
+
+        string name = Path.GetFileName(url.AbsolutePath);
+        if (name.Length == 0)
+            name = "index.html";
+        string output = Path.Combine("downloads", $"{index}_{name}");
+        long bytes = session.Save(output);
+        Console.WriteLine($"{url} -> {output} ({bytes} bytes)");
+        return true;
     }
 }
