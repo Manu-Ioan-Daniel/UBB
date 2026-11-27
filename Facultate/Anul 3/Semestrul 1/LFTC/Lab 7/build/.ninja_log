@@ -1,0 +1,21 @@
+# ninja log v6
+20	105	8174641209867171	lexer.cpp	45dc07bfd3bd95e0
+20	105	8174641209867171	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 7/build/lexer.cpp	45dc07bfd3bd95e0
+4	184	8174641210661819	parser.cpp	9c4c97357a580b8a
+4	184	8174641210661819	parser.h	9c4c97357a580b8a
+4	184	8174641210661819	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 7/build/parser.cpp	9c4c97357a580b8a
+4	184	8174641210661819	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 7/build/parser.h	9c4c97357a580b8a
+189	500	8174641210799471	CMakeFiles/Lab_7.dir/parser.cpp.obj	e9dd9675279638d9
+199	555	8174641210897107	CMakeFiles/Lab_7.dir/lexer.cpp.obj	8c06fc872149ba61
+184	813	8174641210748169	CMakeFiles/Lab_7.dir/main.cpp.obj	871c71489f1b7611
+815	988	8174641217055510	Lab_7.exe	fc7969334d2f5c9d
+30	118	8174649705773064	lexer.cpp	45dc07bfd3bd95e0
+30	118	8174649705773064	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 7/build/lexer.cpp	45dc07bfd3bd95e0
+11	192	8174649706545617	parser.cpp	9c4c97357a580b8a
+11	192	8174649706545617	parser.h	9c4c97357a580b8a
+11	192	8174649706545617	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 7/build/parser.cpp	9c4c97357a580b8a
+11	192	8174649706545617	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 7/build/parser.h	9c4c97357a580b8a
+199	498	8174649706685610	CMakeFiles/Lab_7.dir/parser.cpp.obj	e9dd9675279638d9
+192	918	8174649706615627	CMakeFiles/Lab_7.dir/main.cpp.obj	871c71489f1b7611
+206	980	8174649706755623	CMakeFiles/Lab_7.dir/lexer.cpp.obj	8c06fc872149ba61
+980	1171	8174649714489758	Lab_7.exe	fc7969334d2f5c9d

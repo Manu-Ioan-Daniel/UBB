@@ -1,0 +1,3 @@
+C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 7/cmake-build-debug/CMakeFiles/Lab_7.dir
+C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 7/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Lab 7/cmake-build-debug/CMakeFiles/rebuild_cache.dir
