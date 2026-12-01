@@ -1,6 +1,5 @@
 #include <cstdio>
 #include <iostream>
-
 #include "parser.h"
 
 extern FILE* yyin;
@@ -8,7 +7,16 @@ extern int yylineno;
 extern char* yytext;
 extern int yyleng;
 
+int eroriLexicale = 0;
+int eroriSintactice = 0;
+
 void yyerror(const char*) {
+
+    extern int yychar;
+    if (yychar == INVALID) {
+        return;
+    }
+
     std::cerr << "eroare sintactica, linia " << yylineno;
     if (yyleng > 0) {
         std::cerr << ": " << yytext;
@@ -16,6 +24,7 @@ void yyerror(const char*) {
         std::cerr << ": sfarsit de fisier";
     }
     std::cerr << '\n';
+    eroriSintactice++;
 }
 
 int main(int argc, char* argv[]) {
@@ -32,8 +41,11 @@ int main(int argc, char* argv[]) {
 
     int rezultat = yyparse();
     std::fclose(yyin);
-    if (rezultat == 0) {
+
+    if (rezultat == 0 && eroriLexicale == 0 && eroriSintactice == 0) {
         std::cout << "program corect sintactic\n";
+        return 0;
     }
-    return rezultat;
+
+    return 1;
 }

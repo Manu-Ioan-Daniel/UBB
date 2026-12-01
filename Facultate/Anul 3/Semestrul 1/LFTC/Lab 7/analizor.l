@@ -1,7 +1,15 @@
 %option noyywrap nounput noinput yylineno never-interactive
 
 %{
+#include <iostream>
 #include "parser.h"
+
+extern int eroriLexicale;
+
+void raporteazaEroareLexicala(const char* valoare, int linie) {
+    std::cerr << "eroare lexicala, linia " << linie << ": " << valoare << '\n';
+    eroriLexicale++;
+}
 %}
 
 CIFRE         [0-9]('?[0-9])*
@@ -48,11 +56,11 @@ SIR           \"[^\"\r\n]*\"
 "0"                            { return ZERO; }
 {REAL_LITERAL}|{INT_LITERAL}   { return CONSTANTA; }
 {SIR}                          { return SIR; }
-{REAL_LITERAL}[a-zA-Z0-9_'.]+   { return INVALID; }
-[0-9][a-zA-Z0-9_']*             { return INVALID; }
+{REAL_LITERAL}[a-zA-Z0-9_'.]+   { raporteazaEroareLexicala(yytext, yylineno); return INVALID; }
+[0-9][a-zA-Z0-9_']*             { raporteazaEroareLexicala(yytext, yylineno); return INVALID; }
 {ID}                           { return ID; }
-\"[^\"\r\n]*                   { return INVALID; }
-.                              { return INVALID; }
+\"[^\"\r\n]*                   { raporteazaEroareLexicala(yytext, yylineno); return INVALID; }
+.                              { raporteazaEroareLexicala(yytext, yylineno); return INVALID; }
 <<EOF>>                        { yyleng = 0; return 0; }
 
 %%

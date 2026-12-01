@@ -56,6 +56,7 @@ instructiune
     | COUT iesiri ';'
     | IF '(' conditie ')' bloc ELSE bloc
     | WHILE '(' conditie ')' bloc
+    | error ';'
     ;
 
 intrari

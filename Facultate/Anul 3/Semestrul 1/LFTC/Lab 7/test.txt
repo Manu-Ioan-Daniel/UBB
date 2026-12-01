@@ -1,0 +1,11 @@
+#include <iostream>
+
+struct regele{
+    manuga daniel;
+};
+
+int main(){
+    int a = 23ull;
+    std::cout<<"sunt un prost";
+    return 0;
+}
