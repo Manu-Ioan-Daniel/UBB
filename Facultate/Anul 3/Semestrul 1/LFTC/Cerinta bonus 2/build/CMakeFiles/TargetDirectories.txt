@@ -1,0 +1,3 @@
+C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/build/CMakeFiles/Cerinta_bonus_2.dir
+C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/build/CMakeFiles/edit_cache.dir
+C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/build/CMakeFiles/rebuild_cache.dir

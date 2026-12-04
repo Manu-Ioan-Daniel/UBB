@@ -1,0 +1,37 @@
+# ninja log v6
+213	1897	8174710914748100	lexer.cpp	b38e18b570c3536d
+213	1897	8174710914748100	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/cmake-build-debug/lexer.cpp	b38e18b570c3536d
+32	2317	8174710921732078	parser.cpp	a4da651a2c01631e
+32	2317	8174710921732078	parser.h	a4da651a2c01631e
+32	2317	8174710921732078	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/cmake-build-debug/parser.cpp	a4da651a2c01631e
+32	2317	8174710921732078	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/cmake-build-debug/parser.h	a4da651a2c01631e
+2318	4570	8174710923042728	CMakeFiles/Cerinta_bonus_2.dir/main.cpp.obj	45dc0c6450d1245f
+2329	4575	8174710923142739	CMakeFiles/Cerinta_bonus_2.dir/parser.cpp.obj	d7cfb23b24c37432
+2339	4606	8174710923252842	CMakeFiles/Cerinta_bonus_2.dir/lexer.cpp.obj	d9e1efa43e30d325
+4606	8629	8174710945919423	Cerinta_bonus_2.exe	440f40d0e8bba69b
+49	184	8174711871856730	lexer.cpp	b38e18b570c3536d
+49	184	8174711871856730	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/cmake-build-debug/lexer.cpp	b38e18b570c3536d
+13	223	8174711872217683	parser.cpp	a4da651a2c01631e
+13	223	8174711872217683	parser.h	a4da651a2c01631e
+13	223	8174711872217683	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/cmake-build-debug/parser.cpp	a4da651a2c01631e
+13	223	8174711872217683	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/cmake-build-debug/parser.h	a4da651a2c01631e
+233	511	8174711872491962	CMakeFiles/Cerinta_bonus_2.dir/parser.cpp.obj	d7cfb23b24c37432
+241	654	8174711872571973	CMakeFiles/Cerinta_bonus_2.dir/lexer.cpp.obj	d9e1efa43e30d325
+223	1090	8174711872405607	CMakeFiles/Cerinta_bonus_2.dir/main.cpp.obj	45dc0c6450d1245f
+1090	1835	8174711881074358	Cerinta_bonus_2.exe	440f40d0e8bba69b
+15	233	8174720698875707	parser.cpp	a4da651a2c01631e
+15	233	8174720698875707	parser.h	a4da651a2c01631e
+15	233	8174720698875707	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/cmake-build-debug/parser.cpp	a4da651a2c01631e
+15	233	8174720698875707	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/cmake-build-debug/parser.h	a4da651a2c01631e
+246	837	8174720699075741	CMakeFiles/Cerinta_bonus_2.dir/parser.cpp.obj	d7cfb23b24c37432
+256	1284	8174720699175753	CMakeFiles/Cerinta_bonus_2.dir/lexer.cpp.obj	d9e1efa43e30d325
+234	1630	8174720698955738	CMakeFiles/Cerinta_bonus_2.dir/main.cpp.obj	45dc0c6450d1245f
+1630	2415	8174720712919598	Cerinta_bonus_2.exe	440f40d0e8bba69b
+12	304	8174725739957879	parser.cpp	a4da651a2c01631e
+12	304	8174725739957879	parser.h	a4da651a2c01631e
+12	304	8174725739957879	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/cmake-build-debug/parser.cpp	a4da651a2c01631e
+12	304	8174725739957879	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/cmake-build-debug/parser.h	a4da651a2c01631e
+315	666	8174725741677870	CMakeFiles/Cerinta_bonus_2.dir/parser.cpp.obj	d7cfb23b24c37432
+323	964	8174725741757874	CMakeFiles/Cerinta_bonus_2.dir/lexer.cpp.obj	d9e1efa43e30d325
+305	1348	8174725741577887	CMakeFiles/Cerinta_bonus_2.dir/main.cpp.obj	45dc0c6450d1245f
+1349	2059	8174725752007866	Cerinta_bonus_2.exe	440f40d0e8bba69b

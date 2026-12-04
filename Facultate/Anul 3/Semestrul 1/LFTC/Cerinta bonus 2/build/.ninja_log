@@ -1,0 +1,25 @@
+# ninja log v6
+1470	1741	8174709612625798	Cerinta_bonus_2.exe	49c1843bb3bdb764
+27	260	8174709600399837	parser.cpp	a6d6824708d8ba06
+46	158	8174709599262888	lexer.cpp	6a1e82af182dfa92
+46	158	8174709599262888	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/build/lexer.cpp	6a1e82af182dfa92
+27	260	8174709600399837	parser.h	a6d6824708d8ba06
+260	1252	8174709600534550	CMakeFiles/Cerinta_bonus_2.dir/main.cpp.obj	f7df7de3c704109d
+27	260	8174709600399837	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/build/parser.cpp	a6d6824708d8ba06
+27	260	8174709600399837	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/build/parser.h	a6d6824708d8ba06
+268	1297	8174709600610672	CMakeFiles/Cerinta_bonus_2.dir/parser.cpp.obj	8bfb53456cb37834
+276	1469	8174709600687942	CMakeFiles/Cerinta_bonus_2.dir/lexer.cpp.obj	16023b1880269482
+24	426	8174709943069513	build.ninja	8cb7aa83a0023540
+30	786	8174709943854460	Cerinta_bonus_2.exe	17c77befdebc8399
+38	116	8174711277949968	lexer.cpp	6a1e82af182dfa92
+38	116	8174711277949968	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/build/lexer.cpp	6a1e82af182dfa92
+12	161	8174711278408252	parser.cpp	a6d6824708d8ba06
+12	161	8174711278408252	parser.h	a6d6824708d8ba06
+12	161	8174711278408252	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/build/parser.cpp	a6d6824708d8ba06
+12	161	8174711278408252	C:/Users/Lenovo/Documents/GitHub/UBB/Facultate/Anul 3/Semestrul 1/LFTC/Cerinta bonus 2/build/parser.h	a6d6824708d8ba06
+167	359	8174711278539820	CMakeFiles/Cerinta_bonus_2.dir/parser.cpp.obj	8bfb53456cb37834
+174	506	8174711278603720	CMakeFiles/Cerinta_bonus_2.dir/lexer.cpp.obj	16023b1880269482
+161	791	8174711278485066	CMakeFiles/Cerinta_bonus_2.dir/main.cpp.obj	f7df7de3c704109d
+791	1512	8174711284779889	Cerinta_bonus_2.exe	17c77befdebc8399
+6	522	8174711722663043	CMakeFiles/Cerinta_bonus_2.dir/main.cpp.obj	f7df7de3c704109d
+523	1173	8174711727840001	Cerinta_bonus_2.exe	17c77befdebc8399

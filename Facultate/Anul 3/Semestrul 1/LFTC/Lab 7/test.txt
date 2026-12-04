@@ -1,11 +1,22 @@
 #include <iostream>
 
-struct regele{
-    manuga daniel;
+struct Persoana {
+    int varsta;
 };
 
-int main(){
+int main() {
+    int yuagdsagdhsagdskjdhsakgdsadsaslkdsalkdjsalksaskd;
+    int usahdiuhy32eijbgsajkhdshhsafgyujnhbsaoisahcscsad;
+
     int a = 23ull;
-    std::cout<<"sunt un prost";
+    double pret = 15.99;
+    int b = 10;
+    a = 5 * 3;
+    if (a == 10) {
+        std::cout << "Salut";
+    }else{
+        std::cout<< "Salut";
+    }
+    std::cout << "test";
     return 0;
 }
