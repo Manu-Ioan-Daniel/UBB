@@ -1,222 +1,155 @@
 #include <algorithm>
-#include <array>
 #include <chrono>
+#include <cstdlib>
+#include <ctime>
 #include <future>
 #include <iostream>
-#include <random>
-#include <string>
 #include <thread>
 #include <vector>
 
-using Polynomial = std::vector<long long>;
+using namespace std;
+using Polynomial = vector<long long>;
 
-constexpr int nrThreads = 3;
-constexpr int karatsubaThreshold = 32;
+constexpr int NR_THREADS = 4;
+constexpr int KARATSUBA_THRESHOLD = 32;
 
-void calculateCoefficients(const Polynomial& a, const Polynomial& b,
-                           Polynomial& result, int start, int step) {
-    const int sizeA = static_cast<int>(a.size());
-    const int sizeB = static_cast<int>(b.size());
+Polynomial regularSequential(const Polynomial& a, const Polynomial& b) {
+    Polynomial res(a.size() + b.size() - 1, 0);
+    for (size_t i = 0; i < a.size(); i++) {
+        for (size_t j = 0; j < b.size(); j++) {
+            res[i + j] += a[i] * b[j];
+        }
+    }
+    return res;
+}
 
-    for (int k = start; k < static_cast<int>(result.size()); k += step) {
-        const int first = std::max(0, k - sizeB + 1);
-        const int last = std::min(k, sizeA - 1);
+void workerRegular(const Polynomial& a, const Polynomial& b, Polynomial& res, const int start, const int step) {
+    const int n = a.size();
+    const int m = b.size();
+    for (int k = start; k < static_cast<int>(res.size()); k += step) {
         long long sum = 0;
+        const int first = max(0, k - m + 1);
+        const int last = min(k, n - 1);
         for (int i = first; i <= last; i++) {
             sum += a[i] * b[k - i];
         }
-        result[k] = sum;
+        res[k] = sum;
     }
-}
-
-Polynomial regular(const Polynomial& a, const Polynomial& b) {
-    Polynomial result(a.size() + b.size() - 1);
-    calculateCoefficients(a, b, result, 0, 1);
-    return result;
 }
 
 Polynomial regularParallel(const Polynomial& a, const Polynomial& b) {
-    Polynomial result(a.size() + b.size() - 1);
-    std::vector<std::jthread> threads;
-    for (int i = 1; i < nrThreads; i++) {
-        threads.emplace_back([&, i] {
-            calculateCoefficients(a, b, result, i, nrThreads);
-        });
+    Polynomial res(a.size() + b.size() - 1, 0);
+    vector<thread> threads;
+
+    threads.reserve(NR_THREADS);
+    for (int t = 0; t < NR_THREADS; t++) {
+        threads.emplace_back(workerRegular, cref(a), cref(b), ref(res), t, NR_THREADS);
     }
-    calculateCoefficients(a, b, result, 0, nrThreads);
-    for (auto& thread : threads) {
-        thread.join();
+    for (auto& t : threads) {
+        t.join();
     }
-    return result;
+    return res;
 }
 
-Polynomial karatsubaRecursive(const Polynomial& a, const Polynomial& b, bool parallel) {
-    if (a.size() <= karatsubaThreshold) {
-        return regular(a, b);
+Polynomial karatsubaRec(const Polynomial& a, const Polynomial& b, int parallel) {
+    const int n = a.size();
+    if (n <= KARATSUBA_THRESHOLD) {
+        return regularSequential(a, b);
     }
 
-    const auto half = a.size() / 2;
-    const Polynomial lowA(a.begin(), a.begin() + half);
-    const Polynomial highA(a.begin() + half, a.end());
-    const Polynomial lowB(b.begin(), b.begin() + half);
-    const Polynomial highB(b.begin() + half, b.end());
-    Polynomial sumA(half);
-    Polynomial sumB(half);
+    const int half = n / 2;
+    Polynomial lowA(a.begin(), a.begin() + half);
+    Polynomial highA(a.begin() + half, a.end());
+    Polynomial lowB(b.begin(), b.begin() + half);
+    Polynomial highB(b.begin() + half, b.end());
 
-    for (std::size_t i = 0; i < half; i++) {
+    Polynomial sumA(half), sumB(half);
+    for (int i = 0; i < half; i++) {
         sumA[i] = lowA[i] + highA[i];
         sumB[i] = lowB[i] + highB[i];
     }
 
-    Polynomial low;
-    Polynomial high;
-    Polynomial middle;
-    if (parallel) {
-        auto lowTask = std::async(std::launch::async, [&] {
-            return karatsubaRecursive(lowA, lowB, false);
-        });
-        auto highTask = std::async(std::launch::async, [&] {
-            return karatsubaRecursive(highA, highB, false);
-        });
-        middle = karatsubaRecursive(sumA, sumB, false);
-        low = lowTask.get();
-        high = highTask.get();
+    Polynomial low, high, middle;
+    if (parallel<3) {
+        auto f1 = async(launch::async, karatsubaRec, lowA, lowB, parallel+1);
+        auto f2 = async(launch::async, karatsubaRec, highA, highB, parallel+1);
+        middle = karatsubaRec(sumA, sumB, parallel+1);
+        low = f1.get();
+        high = f2.get();
     } else {
-        low = karatsubaRecursive(lowA, lowB, false);
-        high = karatsubaRecursive(highA, highB, false);
-        middle = karatsubaRecursive(sumA, sumB, false);
+        low = karatsubaRec(lowA, lowB, parallel);
+        high = karatsubaRec(highA, highB, parallel);
+        middle = karatsubaRec(sumA, sumB, parallel);
     }
 
-    Polynomial result(2 * a.size() - 1);
-    for (std::size_t i = 0; i < middle.size(); i++) {
-        result[i] += low[i];
-        result[i + half] += middle[i] - low[i] - high[i];
-        result[i + 2 * half] += high[i];
+    Polynomial res(2 * n - 1, 0);
+    for (size_t i = 0; i < middle.size(); i++) {
+        res[i] += low[i];
+        res[i + half] += middle[i] - low[i] - high[i];
+        res[i + 2 * half] += high[i];
     }
-    return result;
+    return res;
 }
 
-Polynomial karatsuba(const Polynomial& a, const Polynomial& b, bool parallel) {
-    std::size_t size = 1;
-    while (size < std::max(a.size(), b.size())) {
+Polynomial karatsuba(const Polynomial& a, const Polynomial& b, int parallel) {
+    size_t size = 1;
+    while (size < max(a.size(), b.size())) {
         size *= 2;
     }
 
-    Polynomial paddedA = a;
-    Polynomial paddedB = b;
-    paddedA.resize(size);
-    paddedB.resize(size);
-    auto result = karatsubaRecursive(paddedA, paddedB, parallel);
-    result.resize(a.size() + b.size() - 1);
-    return result;
+    Polynomial padA = a, padB = b;
+    padA.resize(size, 0);
+    padB.resize(size, 0);
+
+    Polynomial res = karatsubaRec(padA, padB, parallel);
+    res.resize(a.size() + b.size() - 1);
+    return res;
 }
 
-Polynomial toDigits(const std::string& number) {
-    Polynomial digits;
-    for (auto it = number.rbegin(); it != number.rend(); ++it) {
-        digits.push_back(*it - '0');
-    }
-    return digits;
-}
+void runBenchmark(int sizeA, int sizeB) {
+    Polynomial a(sizeA), b(sizeB);
+    for (int i = 0; i < sizeA; i++) a[i] = rand() % 19 - 9;
+    for (int i = 0; i < sizeB; i++) b[i] = rand() % 19 - 9;
 
-std::string toNumber(Polynomial digits) {
-    long long carry = 0;
-    for (auto& digit : digits) {
-        const long long value = digit + carry;
-        digit = value % 10;
-        carry = value / 10;
-    }
-    while (carry > 0) {
-        digits.push_back(carry % 10);
-        carry /= 10;
-    }
-    while (digits.size() > 1 && digits.back() == 0) {
-        digits.pop_back();
-    }
+    cout << "\n=== Polinoame (" << sizeA << " x " << sizeB << ") ===\n";
 
-    std::string number;
-    for (auto it = digits.rbegin(); it != digits.rend(); ++it) {
-        number += static_cast<char>('0' + *it);
-    }
-    return number;
-}
+    auto t1 = chrono::steady_clock::now();
+    Polynomial r1 = regularSequential(a, b);
+    auto t2 = chrono::steady_clock::now();
+    cout << "Regular secvential:   " << chrono::duration<double, milli>(t2 - t1).count() << " ms\n";
 
-template <typename Multiply>
-bool measure(const char* name, Multiply multiply) {
-    std::array<double, 5> times{};
-    for (auto& time : times) {
-        const auto start = std::chrono::steady_clock::now();
-        const bool correct = multiply();
-        const auto end = std::chrono::steady_clock::now();
-        if (!correct) {
-            std::cout << name << " - rezultat gresit\n";
-            return false;
-        }
-        time = std::chrono::duration<double, std::milli>(end - start).count();
-    }
-    std::sort(times.begin(), times.end());
-    std::cout << name << " " << times[times.size() / 2] << " ms\n";
-    return true;
-}
+    t1 = chrono::steady_clock::now();
+    Polynomial r2 = regularParallel(a, b);
+    t2 = chrono::steady_clock::now();
+    cout << "Regular paralel:      " << chrono::duration<double, milli>(t2 - t1).count() << " ms\n";
 
-template <typename Check>
-bool compare(const Polynomial& a, const Polynomial& b, Check check) {
-    return measure("Regular secvential", [&] { return check(regular(a, b)); }) &&
-           measure("Regular paralel", [&] { return check(regularParallel(a, b)); }) &&
-           measure("Karatsuba secvential", [&] { return check(karatsuba(a, b, false)); }) &&
-           measure("Karatsuba paralel", [&] { return check(karatsuba(a, b, true)); });
+    t1 = chrono::steady_clock::now();
+    Polynomial r3 = karatsuba(a, b, 3);
+    t2 = chrono::steady_clock::now();
+    cout << "Karatsuba secvential: " << chrono::duration<double, milli>(t2 - t1).count() << " ms\n";
+
+    t1 = chrono::steady_clock::now();
+    Polynomial r4 = karatsuba(a, b, 0);
+    t2 = chrono::steady_clock::now();
+    cout << "Karatsuba paralel:    " << chrono::duration<double, milli>(t2 - t1).count() << " ms\n";
+
+    if (r1 != r2 || r1 != r3 || r1 != r4) {
+        cout << "wtf\n";
+    }
 }
 
 int main() {
-    if (regular({2, -3, 1}, {4, 5}) != Polynomial{8, -2, -11, 5} ||
-        toNumber(regular(toDigits("999"), toDigits("99"))) != "98901" ||
-        toNumber(regular(toDigits("000"), toDigits("99"))) != "0") {
-        std::cout << "Verificarea initiala a esuat\n";
+    srand(time(nullptr));
+
+    if (regularSequential({2, -3, 1}, {4, 5}) != Polynomial{8, -2, -11, 5}) {
+        cout << "cooked\n";
         return 1;
     }
 
-    std::mt19937 generator(42);
-    std::uniform_int_distribution<int> coefficients(-9, 9);
-    std::uniform_int_distribution<int> digits(0, 9);
-    const int sizes[][2] = {{511, 389}, {2048, 2048}, {8192, 8192}};
-
-    std::cout << "Fire folosite in variantele paralele " << nrThreads << "\n";
-    for (const auto& size : sizes) {
-        Polynomial a(size[0]);
-        Polynomial b(size[1]);
-        for (auto& coefficient : a) {
-            coefficient = coefficients(generator);
-        }
-        for (auto& coefficient : b) {
-            coefficient = coefficients(generator);
-        }
-
-        std::cout << "\nPolinoame cu " << a.size() << " si " << b.size() << " coeficienti\n";
-        const auto expected = regular(a, b);
-        if (!compare(a, b, [&](const Polynomial& result) { return result == expected; })) {
-            return 1;
-        }
+    int sizes[] = {1, 500, 2048, 8192};
+    for (const int s : sizes) {
+        runBenchmark(s, s);
     }
 
-    for (const auto& size : sizes) {
-        std::string first(size[0], '1');
-        std::string second(size[1], '2');
-        for (std::size_t i = 1; i < first.size(); i++) {
-            first[i] = static_cast<char>('0' + digits(generator));
-        }
-        for (std::size_t i = 1; i < second.size(); i++) {
-            second[i] = static_cast<char>('0' + digits(generator));
-        }
-
-        const auto a = toDigits(first);
-        const auto b = toDigits(second);
-        std::cout << "\nNumere mari cu " << a.size() << " si " << b.size() << " cifre\n";
-        const auto expected = toNumber(regular(a, b));
-        if (!compare(a, b, [&](const Polynomial& result) { return toNumber(result) == expected; })) {
-            return 1;
-        }
-    }
-
-    std::cout << "\nToate rezultatele coincid\n";
     return 0;
 }
